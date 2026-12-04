@@ -64,6 +64,10 @@
 </p>
 
 <p align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/nadinebrito/nadinebrito/output/cobrinha.svg" alt="Cobrinha verde comendo o gráfico de contribuições" />
+</p>
+
+<p align="center">
   <img src="https://komarev.com/ghpvc/?username=nadinebrito&color=00ff41&style=for-the-badge&label=ACESSOS" />
 </p>
 
