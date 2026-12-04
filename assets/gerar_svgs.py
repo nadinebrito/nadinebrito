@@ -7,27 +7,48 @@ saida = sys.argv[1]
 random.seed(42)
 
 VERDE = "#00FF41"
-CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789Z:<>=*+"
+# Como no filme: katakana de meia largura espelhado, com números e alguns
+# símbolos (estes sem espelhar).
+KATAKANA = "ｦｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ"
+OUTROS = "012345789Z:.\"=*+-<>¦|"
+
+
+def sorteia():
+    if random.random() < 0.82:
+        return random.choice(KATAKANA), True
+    return random.choice(OUTROS), False
+
+
+def glifo(cx, y, attrs):
+    c, espelhar = sorteia()
+    t = f' transform="matrix(-1 0 0 1 {2 * cx} 0)"' if espelhar else ""
+    return f'<text x="{cx}" y="{y}" text-anchor="middle"{t} {attrs}>{escape(c)}</text>'
+
 
 # ---------------------------------------------------------------- chuva
 W, H = 900, 240
-PASSO = 18
+PASSO = 16
 TAM = 16
 colunas = []
-for i, x in enumerate(range(6, W, PASSO)):
+for i, x in enumerate(range(8, W, PASSO)):
     n = random.randint(8, 16)
     dur = round(random.uniform(4.5, 10.0), 2)
     atraso = round(-random.uniform(0, dur), 2)
     chars = []
     for j in range(n):
-        c = escape(random.choice(CHARS))
         y = j * (TAM + 2)
         if j == n - 1:
-            chars.append(f'<text x="{x}" y="{y}" fill="#D7FFD9" class="g">{c}</text>')
+            chars.append(glifo(x, y, 'fill="#D7FFD9" class="g"'))
+            continue
+        op = round(0.12 + 0.75 * (j / (n - 1)), 2)
+        base = f'fill="{VERDE}" fill-opacity="{op}"'
+        if random.random() < 0.3:
+            # caractere que troca de símbolo enquanto cai
+            d = round(random.uniform(0.4, 1.6), 2)
+            chars.append(glifo(x, y, f'{base} class="f" style="animation-duration:{d}s"'))
+            chars.append(glifo(x, y, f'{base} class="f" style="animation-duration:{d}s;animation-delay:-{d / 2}s"'))
         else:
-            op = round(0.12 + 0.75 * (j / (n - 1)), 2)
-            chars.append(f'<text x="{x}" y="{y}" fill="{VERDE}" opacity="{op}">{c}</text>')
-    altura = n * (TAM + 2)
+            chars.append(glifo(x, y, base))
     colunas.append(
         f'<g class="c" style="animation-duration:{dur}s;animation-delay:{atraso}s">'
         + "".join(chars) + "</g>"
@@ -41,6 +62,7 @@ chuva = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vie
   .g {{ filter: drop-shadow(0 0 4px {VERDE}); }}
   .t {{ font-family: "Courier New",monospace; fill: {VERDE}; filter: drop-shadow(0 0 6px {VERDE}); }}
   .cur {{ animation: piscar 1s steps(1) infinite; }}
+  .f {{ animation: piscar 1s steps(1) infinite; }}
   @keyframes piscar {{ 50% {{ opacity: 0; }} }}
 </style>
 <rect width="100%" height="100%" fill="#000"/>
@@ -101,6 +123,7 @@ terminal = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{TW}" height="{TH}
   .l {{ opacity: 0; animation: surgir 0.01s forwards; filter: drop-shadow(0 0 2px #00FF4166); }}
   @keyframes surgir {{ to {{ opacity: 1; }} }}
   .cur {{ animation: piscar 1s steps(1) infinite; }}
+  .f {{ animation: piscar 1s steps(1) infinite; }}
   @keyframes piscar {{ 50% {{ opacity: 0; }} }}
 </style>
 <rect x="1" y="1" width="{TW - 2}" height="{TH - 2}" rx="8" fill="#000" stroke="{VERDE}" stroke-opacity="0.5"/>
