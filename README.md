@@ -60,8 +60,7 @@
 ### `> ./stats --user nadinebrito`
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=nadinebrito&show_icons=true&hide_border=true&locale=pt-br&count_private=true&bg_color=000000&title_color=00FF41&icon_color=00FF41&text_color=9CFFB0&ring_color=00FF41" />
-  <img height="170" src="https://github-readme-streak-stats.herokuapp.com/?user=nadinebrito&hide_border=true&locale=pt_BR&background=000000&ring=00FF41&fire=00FF41&currStreakNum=00FF41&currStreakLabel=00FF41&sideNums=00FF41&sideLabels=9CFFB0&dates=00B32D&stroke=00B32D" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=nadinebrito&hide_border=true&locale=pt_BR&background=000000&ring=00FF41&fire=00FF41&currStreakNum=00FF41&currStreakLabel=00FF41&sideNums=00FF41&sideLabels=9CFFB0&dates=00B32D&stroke=00B32D" />
 </p>
 
 <p align="center">
